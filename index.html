@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <h1>💖 С Днём Рождения, Любимая 💖</h1>
+
+    <p class="message">
+        Ты — самое лучшее, что случилось со мной ❤️  
+        Спасибо тебе за всё, я тебя очень люблю 💕
+    </p>
+
+    <button onclick="showSurprise()">Нажми сюда 🎁</button>
+
+    <div id="surprise" class="hidden">
+        <p>
+            Ты делаешь мою жизнь ярче каждый день ✨  
+            Я безумно счастлив, что ты у меня есть 💖  
+            С днём рождения тебя, моя любовь 💕
+        </p>
+    </div>
+
+</div>
+
+<!-- 📸 Галерея -->
+<div class="gallery">
+
+    <h2>📸 Наши воспоминания</h2>
+
+    <!-- 10 фото с кнопками -->
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo1.jpg">
+        <p>Помнишь этот день? ❤️</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo2.jpg">
+        <p>Это было очень тепло 💕</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo3.jpg">
+        <p>Я был счастлив рядом с тобой ✨</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo4.jpg">
+        <p>Один из лучших моментов 💖</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo5.jpg">
+        <p>Ты здесь особенно красивая 😍</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo6.jpg">
+        <p>Мы были такие счастливые 💫</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo7.jpg">
+        <p>Я хочу ещё больше таких моментов 💕</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo8.jpg">
+        <p>С тобой всегда уютно ❤️</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo9.jpg">
+        <p>Моё любимое воспоминание 💖</p>
+    </div>
+
+    <div class="photo">
+        <button class="love-btn" onclick="addHeartPart()">Нажми 💖</button>
+        <img src="photo10.jpg">
+        <p>И это только начало нашей истории 💕</p>
+    </div>
+
+</div>
+
+<!-- 💖 Большое сердце -->
+<div id="bigHeartContainer">
+    <div id="bigHeart">
+        <div class="heart-shape"></div>
+        <span id="heartText">46</span>
+    </div>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+/* 💗 Сердечки падают */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.querySelector(".hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+/* ✨ Звёзды */
+function createStar() {
+    const star = document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    document.querySelector(".hearts").appendChild(star);
+
+    setTimeout(() => star.remove(), 4000);
+}
+setInterval(createStar, 500);
+
+/* ✨ Частицы */
+function createParticle() {
+    const p = document.createElement("div");
+    p.classList.add("particle");
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.top = Math.random() * 100 + "vh";
+    document.querySelector(".hearts").appendChild(p);
+    setTimeout(() => p.remove(), 4000);
+}
+setInterval(createParticle, 200);
+
+/* 💖 Большое сердце из 10 частей */
+let heartProgress = 0;
+
+function addHeartPart() {
+    if (heartProgress >= 10) return;
+
+    heartProgress++;
+
+    const heart = document.getElementById("bigHeart");
+
+    heart.style.opacity = heartProgress / 10;
+    heart.style.transform = `scale(${0.5 + heartProgress * 0.05})`;
+}
+</script>
+
+</body>
+</html>
